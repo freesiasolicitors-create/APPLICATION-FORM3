@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLC Registration Questionnaire</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            background: #f8fbfd;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 25px;
+            background: var(--secondary);
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--accent);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .name-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--secondary);
+            padding: 25px;
+            text-align: center;
+            border-radius: var(--radius);
+            background: #f8fbfd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload:hover {
+            background: #e8f4f8;
+            border-color: var(--primary);
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .file-upload-icon {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .example {
+            background: #e8f4f8;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 8px;
+            font-size: 14px;
+            color: var(--primary);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .add-person-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .add-person-btn:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+        
+        .person-entry {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: var(--radius);
+            border: 1px solid #e0e0e0;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .person-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .person-title {
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .remove-person-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .remove-person-btn:hover {
+            background: #c0392b;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0,0,0,0.1);
+        }
+        
+        .disclaimer {
+            text-align: center;
+            margin-top: 25px;
+            color: #7f8c8d;
+            font-size: 14px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .progress-bar::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .progress-step.active .step-number {
+            background: var(--secondary);
+        }
+        
+        .progress-step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #1a252f;
+        }
+        
+        .nav-btn.next {
+            background: var(--secondary);
+        }
+        
+        .nav-btn.next:hover {
+            background: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .name-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .person-entry {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Limited Liability Company (LLC) Registration Questionnaire</h1>
+            <p>Please complete this form accurately to initiate the registration process for your Limited Liability Company. All information provided will be treated as confidential.</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Personal Details</div>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Identification</div>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Business Info</div>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="step-number">4</div>
+                <div class="step-label">Review & Submit</div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <form id="llcRegistrationForm">
+                <!-- Section 1: Personal Details -->
+                <div class="form-section active" id="section-1">
+                    <div class="section">
+                        <h2 class="section-title">Personal Details of Directors and Shareholders</h2>
+                        
+                        <div id="people-container">
+                            <div class="person-entry">
+                                <div class="person-header">
+                                    <div class="person-title">Person 1</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="required">Full Name</label>
+                                    <div class="name-group">
+                                        <div>
+                                            <input type="text" name="surname[]" required placeholder="Surname">
+                                        </div>
+                                        <div>
+                                            <input type="text" name="firstname[]" required placeholder="First Name">
+                                        </div>
+                                        <div>
+                                            <input type="text" name="middlename[]" placeholder="Middle Name (Optional)">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="required">Role</label>
+                                    <select name="role[]" required>
+                                        <option value="">Select Role</option>
+                                        <option value="Director/Shareholder">Director/Shareholder</option>
+                                        <option value="Director only">Director only</option>
+                                        <option value="Shareholder only">Shareholder only</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="required">Number of Shares</label>
+                                    <input type="text" name="shares[]" required placeholder="e.g., 50">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="required">Phone Number</label>
+                                    <input type="tel" name="phone[]" required placeholder="e.g., +1234567890">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="required">Occupation</label>
+                                    <input type="text" name="occupation[]" required placeholder="e.g., Software Engineer">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="required">Date of Birth</label>
+                                    <input type="date" name="dob[]" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="required">Personal Email</label>
+                                    <input type="email" name="personalEmail[]" required placeholder="e.g., jane.doe@email.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Company Email (if available)</label>
+                                    <input type="email" name="companyEmail[]" placeholder="e.g., jane@company.com">
+                                    <div class="example">If not available, leave blank. Personal email will be used.</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="required">Residential Address</label>
+                                    <textarea name="address[]" required placeholder="Full residential address including city, state, and country"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="add-person-btn" onclick="addPerson()">
+                            <span>+</span> Add Another Person
+                        </button>
+                    </div>
+                    
+                    <div class="navigation">
+                        <div></div> <!-- Empty div for spacing -->
+                        <button type="button" class="nav-btn next" onclick="showSection(2)">Next: Identification</button>
+                    </div>
+                </div>
+
+                <!-- Section 2: Identification Documents -->
+                <div class="form-section" id="section-2">
+                    <div class="section">
+                        <h2 class="section-title">Identification Documents</h2>
+                        
+                        <div class="form-group">
+                            <label class="required">Means of Identification</label>
+                            <div class="file-upload" onclick="document.getElementById('idUpload').click()">
+                                <div class="file-upload-icon">📄</div>
+                                <p>Click to upload identification document</p>
+                                <p style="font-size: 14px; color: #666;">(International Passport, Driver's License, or National ID card)</p>
+                                <p style="font-size: 12px; color: #999;">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+                                <input type="file" id="idUpload" name="idUpload" accept=".pdf,.jpg,.jpeg,.png" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">Identification Number</label>
+                            <input type="text" name="idNumber" required placeholder="e.g., PAS12345678">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">E-Copy Signature</label>
+                            <div class="file-upload" onclick="document.getElementById('signatureUpload').click()">
+                                <div class="file-upload-icon">✍️</div>
+                                <p>Click to upload signature</p>
+                                <p style="font-size: 14px; color: #666;">(Scanned copy of signature)</p>
+                                <p style="font-size: 12px; color: #999;">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+                                <input type="file" id="signatureUpload" name="signatureUpload" accept=".pdf,.jpg,.jpeg,.png" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation">
+                        <button type="button" class="nav-btn" onclick="showSection(1)">Previous: Personal Details</button>
+                        <button type="button" class="nav-btn next" onclick="showSection(3)">Next: Business Info</button>
+                    </div>
+                </div>
+
+                <!-- Section 3: Business Information -->
+                <div class="form-section" id="section-3">
+                    <div class="section">
+                        <h2 class="section-title">Business Information</h2>
+                        
+                        <div class="form-group">
+                            <label class="required">Proposed Business Name(s)</label>
+                            <textarea name="businessNames" required placeholder="List 1-3 proposed business names in order of preference"></textarea>
+                            <div class="example">Example: 
+1. TechInnovate Solutions Ltd
+2. InnovateTech Partners Ltd
+3. FutureTech Ventures Ltd</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">Line of Business</label>
+                            <input type="text" name="businessLine" required placeholder="e.g., Software Development, Import/Export of Electronics">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">Objects of the Business</label>
+                            <textarea name="businessObjects" required placeholder="Describe the main objectives and activities of the company"></textarea>
+                            <div class="example">Example: To develop and market software solutions; To provide IT consulting services; To engage in the import and export of computer hardware and related equipment.</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Business Address</label>
+                            <textarea name="businessAddress" placeholder="If different from residential address provided above"></textarea>
+                            <div class="example">If same as residential address, please write "Same as Director/Shareholder residential address"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation">
+                        <button type="button" class="nav-btn" onclick="showSection(2)">Previous: Identification</button>
+                        <button type="button" class="nav-btn next" onclick="showSection(4)">Next: Review & Submit</button>
+                    </div>
+                </div>
+
+                <!-- Section 4: Review and Submit -->
+                <div class="form-section" id="section-4">
+                    <div class="section">
+                        <h2 class="section-title">Review and Submit</h2>
+                        
+                        <div class="form-group">
+                            <h3 style="margin-bottom: 15px; color: var(--primary);">Please review your information before submitting</h3>
+                            <div id="review-content" style="background: #f8f9fa; padding: 20px; border-radius: var(--radius);">
+                                <!-- Review content will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="consentCheckbox" required>
+                                I confirm that all information provided is accurate and complete to the best of my knowledge.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation">
+                        <button type="button" class="nav-btn" onclick="showSection(3)">Previous: Business Info</button>
+                        <button type="submit" class="submit-btn">Submit Registration Form</button>
+                    </div>
+                </div>
+                
+                <div class="disclaimer">
+                    <p>After submitting this form, a representative from Freesia Solicitors will contact you at the provided email address to confirm receipt and discuss the next steps.</p>
+                    <p><strong>Response Email: freesiasolicitors@gmail.com</strong></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let personCount = 1;
+        let currentSection = 1;
+
+        function addPerson() {
+            personCount++;
+            const container = document.getElementById('people-container');
+            const newPerson = document.createElement('div');
+            newPerson.className = 'person-entry';
+            newPerson.innerHTML = `
+                <div class="person-header">
+                    <div class="person-title">Person ${personCount}</div>
+                    <button type="button" class="remove-person-btn" onclick="removePerson(this)">Remove</button>
+                </div>
+                <div class="form-group">
+                    <label class="required">Full Name</label>
+                    <div class="name-group">
+                        <div>
+                            <input type="text" name="surname[]" required placeholder="Surname">
+                        </div>
+                        <div>
+                            <input type="text" name="firstname[]" required placeholder="First Name">
+                        </div>
+                        <div>
+                            <input type="text" name="middlename[]" placeholder="Middle Name (Optional)">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Role</label>
+                    <select name="role[]" required>
+                        <option value="">Select Role</option>
+                        <option value="Director/Shareholder">Director/Shareholder</option>
+                        <option value="Director only">Director only</option>
+                        <option value="Shareholder only">Shareholder only</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Number of Shares</label>
+                    <input type="text" name="shares[]" required placeholder="e.g., 50">
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Phone Number</label>
+                    <input type="tel" name="phone[]" required placeholder="e.g., +1234567890">
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Occupation</label>
+                    <input type="text" name="occupation[]" required placeholder="e.g., Software Engineer">
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Date of Birth</label>
+                    <input type="date" name="dob[]" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Personal Email</label>
+                    <input type="email" name="personalEmail[]" required placeholder="e.g., jane.doe@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label>Company Email (if available)</label>
+                    <input type="email" name="companyEmail[]" placeholder="e.g., jane@company.com">
+                    <div class="example">If not available, leave blank. Personal email will be used.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="required">Residential Address</label>
+                    <textarea name="address[]" required placeholder="Full residential address including city, state, and country"></textarea>
+                </div>
+            `;
+            container.appendChild(newPerson);
+        }
+
+        function removePerson(button) {
+            if (personCount > 1) {
+                const personEntry = button.closest('.person-entry');
+                personEntry.remove();
+                personCount--;
+                
+                // Update person titles
+                const personEntries = document.querySelectorAll('.person-entry');
+                personEntries.forEach((entry, index) => {
+                    entry.querySelector('.person-title').textContent = `Person ${index + 1}`;
+                });
+            }
+        }
+
+        function showSection(sectionNumber) {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(`section-${sectionNumber}`).classList.add('active');
+            
+            // Update progress bar
+            document.querySelectorAll('.progress-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            document.querySelector(`.progress-step[data-step="${sectionNumber}"]`).classList.add('active');
+            
+            // Update current section
+            currentSection = sectionNumber;
+            
+            // If moving to review section, populate review content
+            if (sectionNumber === 4) {
+                populateReviewContent();
+            }
+        }
+
+        function populateReviewContent() {
+            const reviewContent = document.getElementById('review-content');
+            
+            // Collect form data
+            const formData = new FormData(document.getElementById('llcRegistrationForm'));
+            const surnames = formData.getAll('surname[]');
+            const firstnames = formData.getAll('firstname[]');
+            const middlenames = formData.getAll('middlename[]');
+            const roles = formData.getAll('role[]');
+            const shares = formData.getAll('shares[]');
+            const phones = formData.getAll('phone[]');
+            const occupations = formData.getAll('occupation[]');
+            const dobs = formData.getAll('dob[]');
+            const personalEmails = formData.getAll('personalEmail[]');
+            const companyEmails = formData.getAll('companyEmail[]');
+            const addresses = formData.getAll('address[]');
+            
+            let reviewHTML = '<div style="margin-bottom: 20px;"><h4 style="color: var(--primary); margin-bottom: 10px;">Personal Details:</h4>';
+            
+            // Add person details
+            for (let i = 0; i < surnames.length; i++) {
+                const fullName = `${surnames[i]}, ${firstnames[i]} ${middlenames[i] ? middlenames[i] : ''}`.trim();
+                reviewHTML += `
+                    <div style="background: white; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 4px solid var(--secondary);">
+                        <p><strong>Person ${i+1}:</strong> ${fullName}</p>
+                        <p><strong>Role:</strong> ${roles[i]}</p>
+                        <p><strong>Shares:</strong> ${shares[i]}</p>
+                        <p><strong>Phone:</strong> ${phones[i]}</p>
+                        <p><strong>Occupation:</strong> ${occupations[i]}</p>
+                        <p><strong>Date of Birth:</strong> ${dobs[i]}</p>
+                        <p><strong>Personal Email:</strong> ${personalEmails[i]}</p>
+                        <p><strong>Company Email:</strong> ${companyEmails[i] || 'Not provided'}</p>
+                        <p><strong>Residential Address:</strong> ${addresses[i]}</p>
+                    </div>
+                `;
+            }
+            
+            // Add business details
+            reviewHTML += '</div><div><h4 style="color: var(--primary); margin-bottom: 10px;">Business Information:</h4>';
+            reviewHTML += `
+                <div style="background: white; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 4px solid var(--secondary);">
+                    <p><strong>Proposed Business Names:</strong> ${formData.get('businessNames')}</p>
+                    <p><strong>Line of Business:</strong> ${formData.get('businessLine')}</p>
+                    <p><strong>Business Objects:</strong> ${formData.get('businessObjects')}</p>
+                    <p><strong>Business Address:</strong> ${formData.get('businessAddress') || 'Same as residential address'}</p>
+                </div>
+            `;
+            
+            reviewHTML += '</div>';
+            
+            reviewContent.innerHTML = reviewHTML;
+        }
+
+        document.getElementById('llcRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if consent checkbox is checked
+            if (!document.getElementById('consentCheckbox').checked) {
+                alert('Please confirm that all information provided is accurate and complete.');
+                return;
+            }
+            
+            // In a real implementation, you would send the form data to your server
+            // which would then email it to freesiasolicitors@gmail.com
+            
+            // For demonstration purposes, we'll just show a success message
+            alert('Form submitted successfully! In a live environment, this would be sent to freesiasolicitors@gmail.com');
+            
+            // You could also redirect to a thank you page or reset the form
+            // window.location.href = 'thank-you.html';
+        });
+
+        // Initialize date inputs to prevent selecting future dates
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => {
+                input.setAttribute('max', today);
+            });
+        });
+    </script>
+</body>
+</html>
